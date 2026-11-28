@@ -40,7 +40,7 @@ jobs:
         run: |
           echo "Triggered by: ${{ github.event_name }} on branch '${{ github.ref_name }}'"
           if [ "${{ github.ref_name }}" != "appjet" ]; then
-            echo "::error::This stagged workflow only runs on the appjet branch. Nothing was built or published."
+            echo "::error::This staged workflow only runs on the appjet branch. Nothing was built or published."
             exit 1
           fi
 
@@ -77,7 +77,7 @@ jobs:
           cp google91a91b9c28b72bf2.html dist/public/
           cp sitemap.xml dist/public/
           cp sitemap.txt dist/public/
-          touch dist/public/.nopekyll
+          touch dist/public/.nojekyll
 
       - name: Upload verification artifact (no publishing)
         uses: actions/upload-artifact@v4

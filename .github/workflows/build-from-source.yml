@@ -1,0 +1,76 @@
+# STAGED WORKFLOW — NOT ACTIVE IN PRODUCTION.
+#
+# This builds the site from source (client/ + Vite) instead of publishing the
+# prebuilt snapshot stored inside Mr-Amit-Tamboli-Snellenberg.zip, which is what
+# the current production workflow (.github/workflows/deploy.yml) still does.
+#
+# It is intentionally manual-only (workflow_dispatch) so that merging this
+# branch cannot publish anything until the site owner approves the switch.
+#
+# To promote it later (requires explicit approval):
+#   1. change the trigger to:
+#        on:
+#          push:
+#            branches: ["main"]
+#   2. retire .github/workflows/deploy.yml
+
+name: Build and deploy from source (staged)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-build-from-source
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build client (Vite -> dist/public)
+        run: npm run build
+
+      - name: Verify build output
+        run: |
+          test -f dist/public/index.html || { echo "::error::dist/public/index.html is missing"; exit 1; }
+          test -d dist/public/assets || { echo "::error::dist/public/assets is missing"; exit 1; }
+
+      - name: Add search-engine and verification files
+        run: |
+          cp google91a91b9c28b72bf2.html dist/public/
+          cp sitemap.xml dist/public/
+          cp sitemap.txt dist/public/
+          touch dist/public/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

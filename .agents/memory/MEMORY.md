@@ -1,0 +1,2 @@
+- [Git provider write access](git-provider-write-access.md) — verify direct push; an attached GitHub OAuth connection may not authenticate the Git CLI.
+- [Portfolio design guardrails](portfolio-design-guardrails.md) — preserve the dark luxury visual system and existing interaction patterns unless asked to redesign.

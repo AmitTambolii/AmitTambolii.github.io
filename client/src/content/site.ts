@@ -54,7 +54,6 @@ export const marqueeLine = "CONVERSATIONS — RELATIONSHIPS — CONVERSIONS — 
 
 /** 04 / CAREER JOURNEY — newest first. */
 export const experiences: Experience[] = [
-  { company: "Solitario Lab Grown Limited", role: "Store Manager", period: "October 2026 – Present", note: "Leading store operations and customer experience in lab-grown jewellery." },
   {
     company: "Palmonas",
     period: "May 2025 – August 2026",

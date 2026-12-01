@@ -105,7 +105,7 @@ export default function Home() {
           <motion.div className="hero-content" style={{ y: heroTextY, opacity: heroTextOpacity }}>
             <Reveal>
               <h1>MR. AMIT <span>TAMBOLI</span><b>.</b></h1>
-               <span className="eyebrow burgundy">STORE MANAGER <em>·</em> RETAIL SALES <em>·</em> BUSINESS DEVELOPMENT</span>
+               <span className="eyebrow burgundy">RETAIL SALES <em>·</em> BUSINESS DEVELOPMENT <em>·</em> CUSTOMER EXPERIENCE</span>
               <div className="hero-bottom">
                 <div><h2>TURNING CONVERSATIONS<br />INTO <span>CONVERSIONS.</span></h2><p>Building relationships, understanding people and turning meaningful interactions into business results.</p></div>
                 <div className="hero-actions"><MagneticButton><a className="btn btn-primary" href="#experience">VIEW EXPERIENCE <ArrowDown size={15} /></a></MagneticButton><MagneticButton><a className="btn btn-outline" href="#contact">START A CONVERSATION <ArrowUpRight size={15} /></a></MagneticButton></div>

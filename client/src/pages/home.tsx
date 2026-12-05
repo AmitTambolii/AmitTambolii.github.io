@@ -149,6 +149,10 @@ function StackedJourney() {
 
 /* Pinned horizontal timeline: a tall wrapper holds a sticky viewport, so vertical scroll
    progress moves the track sideways and the section releases once the last entry is reached. */
+/** Vertical scroll travelled per pixel of horizontal movement.
+    Six entries therefore complete in roughly one screen of scrolling. */
+const PIN_RATIO = 0.6;
+
 function PinnedJourney() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -176,6 +180,8 @@ function PinnedJourney() {
 
   const progress = useMotionValue(0);
   const trackX = useMotionValue(0);
+  /* Floored so the red cue is present at rest instead of collapsing to a zero-width box. */
+  const fillScale = useTransform(progress, [0, 1], [0.04, 1]);
 
   /* Progress is read from the wrapper's own box rather than from a measured scroll range:
      the wrapper grows once `distance` is known, and a cached range would stay zero-length. */
@@ -191,8 +197,8 @@ function PinnedJourney() {
       const next = span <= 0 ? 0 : Math.min(1, Math.max(0, -top / span));
       progress.set(next);
       trackX.set(-distance * next);
-      const last = experiences.length - 1;
-      const index = Math.min(last, Math.max(0, Math.round(next * last)));
+      /* Equal share per entry: 06 takes over at 5/6 of the pin, well before the release. */
+      const index = Math.min(experiences.length - 1, Math.floor(next * experiences.length));
       setActiveIndex((current) => (current === index ? current : index));
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(read); };
@@ -207,7 +213,7 @@ function PinnedJourney() {
     };
   }, [distance, progress, trackX]);
 
-  return <div ref={wrapRef} className="journey-wrap" style={{ height: `calc(100svh + ${distance}px)` }}>
+  return <div ref={wrapRef} className="journey-wrap" style={{ height: `calc(100svh + ${Math.round(distance * PIN_RATIO)}px)` }}>
     <div ref={viewportRef} className="journey-viewport">
       <div className="journey-head"><CareerHeading /></div>
       <div className="journey-track-shell">
@@ -216,7 +222,7 @@ function PinnedJourney() {
         </motion.div>
       </div>
       <div className="journey-footer">
-        <div className="journey-progress" aria-hidden="true"><motion.span className="journey-progress-fill" style={{ scaleX: progress }} /></div>
+        <div className="journey-progress" aria-hidden="true"><motion.span className="journey-progress-fill" style={{ scaleX: fillScale }} /></div>
         <div className="journey-status" aria-hidden="true">
           <span>{String(activeIndex + 1).padStart(2, "0")} / {String(experiences.length).padStart(2, "0")}</span>
           <strong>{experiences[activeIndex]?.company}</strong>

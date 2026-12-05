@@ -174,14 +174,38 @@ function PinnedJourney() {
     return () => { observer.disconnect(); window.removeEventListener("resize", measure); };
   }, []);
 
-  const { scrollYProgress } = useScroll({ target: wrapRef, offset: ["start start", "end end"] });
-  const trackX = useTransform(scrollYProgress, [0, 1], [0, -distance]);
+  const progress = useMotionValue(0);
+  const trackX = useMotionValue(0);
 
-  useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    const last = experiences.length - 1;
-    const next = Math.min(last, Math.max(0, Math.round(progress * last)));
-    setActiveIndex((current) => (current === next ? current : next));
-  });
+  /* Progress is read from the wrapper's own box rather than from a measured scroll range:
+     the wrapper grows once `distance` is known, and a cached range would stay zero-length. */
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    if (!wrap) return;
+
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const span = wrap.offsetHeight - window.innerHeight;
+      const top = wrap.getBoundingClientRect().top;
+      const next = span <= 0 ? 0 : Math.min(1, Math.max(0, -top / span));
+      progress.set(next);
+      trackX.set(-distance * next);
+      const last = experiences.length - 1;
+      const index = Math.min(last, Math.max(0, Math.round(next * last)));
+      setActiveIndex((current) => (current === index ? current : index));
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(read); };
+
+    read();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [distance, progress, trackX]);
 
   return <div ref={wrapRef} className="journey-wrap" style={{ height: `calc(100svh + ${distance}px)` }}>
     <div ref={viewportRef} className="journey-viewport">
@@ -192,7 +216,7 @@ function PinnedJourney() {
         </motion.div>
       </div>
       <div className="journey-footer">
-        <div className="journey-progress" aria-hidden="true"><motion.span className="journey-progress-fill" style={{ scaleX: scrollYProgress }} /></div>
+        <div className="journey-progress" aria-hidden="true"><motion.span className="journey-progress-fill" style={{ scaleX: progress }} /></div>
         <div className="journey-status" aria-hidden="true">
           <span>{String(activeIndex + 1).padStart(2, "0")} / {String(experiences.length).padStart(2, "0")}</span>
           <strong>{experiences[activeIndex]?.company}</strong>

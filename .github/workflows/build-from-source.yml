@@ -1,0 +1,87 @@
+# STAGED BUILD-VERIFICATION WORKFLOW — NEVER PUBLISHES ANYTHING.
+#
+# Purpose: build the React + Vite site from source (client/ + Vite) and keep the
+# result as a downloadable verification artifact, so the site owner can confirm
+# that dist/public is complete before approving any switch to source publishing.
+#
+# Safety guarantees (verified by inspection, see README notes in the task report):
+#   * Trigger: workflow_dispatch only (manual). No push, pull_request or schedule,
+#     so nothing can run by accident when commits land on a branch.
+#   * Branch: a job-level guard refuses to run unless it was dispatched on the
+#     `appjet` branch. Other branches fail immediately and build nothing.
+#   * No publishing: no deploy-pages, no upload-pages-artifact, no `pages:` or
+#     `id-token:` permissions, no `github-pages` environment, no git push and no
+#     branch merges. The only output is a 14-day verification artifact.
+#   * The production workflow (.github/workflows/deploy.yml on `main`) is not
+#     referenced, modified or triggered here.
+#
+# Promoting this to real publishing requires explicit owner approval and is a
+# separate change.
+
+name: Build verification from source (staged, no deploy)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-verify-from-source-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Manual dispatch only, and only from the appjet branch.
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'appjet'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Guard - refuse to run outside appjet
+        run: |
+          echo "Triggered by: ${{ github.event_name }} on branch '${{ github.ref_name }}'"
+          if [ "${{ github.ref_name }}" != "appjet" ]; then
+            echo "::error::This staged workflow only runs on the appjet branch. Nothing was built or published."
+            exit 1
+          fi
+
+      - name: Checkout (read-only, credentials not persisted)
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies (npm ci)
+        run: npm ci
+
+      - name: Build client (Vite -> dist/public)
+        run: npm run build
+
+      - name: Verify build output
+        run: |
+          set -euo pipefail
+          test -f dist/public/index.html || { echo "::error::dist/public/index.html is missing"; exit 1; }
+          test -d dist/public/assets || { echo "::error::dist/public/assets is missing"; exit 1; }
+          test -f dist/public/favicon.png || { echo "::error::dist/public/favicon.png is missing"; exit 1; }
+          test -f dist/public/opengraph.jpg || { echo "::error::dist/public/opengraph.jpg is missing"; exit 1; }
+          echo "--- dist/public tree ---"
+          find dist/public -maxdepth 2 -type f | sort
+          du -sh dist/public
+
+      - name: Stage search-engine and verification files (artifact copy only)
+        run: |
+          cp google91a91b9c28b72bf2.html dist/public/
+          cp sitemap.xml dist/public/
+          cp sitemap.txt dist/public/
+          touch dist/public/.nojekyll
+
+      - name: Upload verification artifact (no publishing)
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-public-verification-${{ github.run_number }}
+          path: dist/public
+          retention-days: 14

@@ -1,0 +1,155 @@
+You’re right.
+That was my miss. Sorry about that.
+Here’s a **corrected, clean, experience-accurate Stitch instruction message** based **only on what you shared**.
+No inflated years. No assumptions. No bullshit.
+
+---
+
+**Stitch instruction message**
+
+Create a premium, structured personal resume website with the following exact order and level of detail.
+
+---
+
+1. **Hero Section (First Screen)**
+
+   * Display full name: Amit Dayanand Tamboli
+   * Display role: Senior Sales Executive | Growth Strategist
+   * Add a short positioning line focused on customer-centric sales, growth execution, and business development
+   * Add two buttons: View Experience and Contact
+   * Use a clean, professional, leadership-focused layout
+
+---
+
+2. **Professional Summary Section**
+
+   * Write a clear summary describing:
+
+     * Hands-on experience across sales, business development, and customer engagement
+     * Strong ability to drive conversions through understanding customer needs and preferences
+     * Experience working with retail, lifestyle, home, and design-led brands
+     * Strengths in relationship building, negotiation, and execution-driven growth
+     * Interest in learning, improving sales processes, and contributing to business expansion
+   * Keep the tone grounded, credible, and practical
+
+---
+
+3. **Core Competencies Section**
+
+   * Display competencies in a structured grid
+
+   **Sales Execution**
+
+   * Customer engagement and conversion
+   * Target-driven selling
+   * In-store sales operations
+
+   **Business Development**
+
+   * Lead generation and follow-ups
+   * Account handling
+   * Partnership support
+
+   **Growth & Strategy**
+
+   * Upselling and cross-selling
+   * Revenue contribution
+   * Market understanding
+
+   **Customer & Tools**
+
+   * Relationship building
+   * Salesforce CRM
+   * HubSpot
+   * Sales analytics and reporting
+
+---
+
+4. **Professional Experience Section**
+
+   * Show roles in a vertical timeline, most recent first
+   * Each role must include context, responsibilities, and impact
+
+   **PALMONAS | Senior Sales Executive | May 2025 – Present**
+
+   * Describe responsibility for selling demi-fine jewelry through personalized customer interaction
+   * Highlight strong understanding of customer preferences, styling needs, and buying intent
+   * Include tailored product recommendations to improve conversion
+   * Mention involvement in visual merchandising and promotional activities
+
+   **Urban Ladder | Design Consultant | April 2024 – January 2025**
+
+   * Describe management of complete in-studio customer journeys
+   * Highlight consultation for residential and office interior solutions
+   * Include collaboration with designers and architects
+   * Mention upselling, cross-selling, and showroom presentation
+
+   **Pepperfry | Home Consultant | June 2023 – March 2024**
+
+   * Describe consistent target achievement through customer-focused selling
+   * Mention use of sales data and customer insights for store improvement
+   * Include execution of visual merchandising to improve footfall
+   * Highlight coordination with teams for smooth customer experience
+
+   **Crafted Marbles | Business Development Executive | November 2022 – April 2023**
+
+   * Describe end-to-end sales handling for marble furniture products
+   * Include lead generation, client meetings, and personalized recommendations
+   * Mention coordination of delivery and payment processes
+   * Highlight focus on customer satisfaction and repeat business
+
+---
+
+5. **Education Section**
+
+   * Add an education section
+   * If academic details are not provided, show a clean placeholder without assumptions
+   * Emphasize practical learning and on-ground experience
+
+---
+
+6. **Areas of Expertise Section**
+
+   * Highlight key strengths:
+
+     * Customer-centric selling
+     * Client relationship management
+     * Revenue contribution
+     * Store-level growth execution
+     * Business development support
+
+---
+
+7. **Tools & Technologies Section**
+
+   * Salesforce CRM
+   * HubSpot
+   * Sales analytics and reporting tools
+
+---
+
+8. **Contact Section**
+
+   * Email: [2504amit@gmail.com](mailto:2504amit@gmail.com)
+   * Phone: +91 90751 40431
+   * LinkedIn: linkedin.com/in/amit-dayanand-tamboli
+   * Add a short CTA inviting relevant sales, growth, and business opportunities
+
+---
+
+9. **Design Rules**
+
+   * Modern, minimal, professional design
+   * Clear hierarchy and readability
+   * No exaggerated claims or seniority inflation
+   * Mobile-first and responsive
+
+---
+
+If you want, next I can:
+
+* Tune this **strictly for recruiters**
+* Make a **founder-facing version**
+* Strip it down to a **one-page scroll**
+
+Say the word.

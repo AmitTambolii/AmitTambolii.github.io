@@ -1,0 +1,905 @@
+IMPORTANT: Do not rebuild this website from scratch. Do not change the existing core visual identity, dark luxury aesthetic, animation system, navigation structure, or overall design language unless explicitly instructed below.
+
+Act as an elite web designer, UI/UX designer, graphic designer, creative director and frontend developer. This is a personal portfolio website that will be going live very soon. Every design decision must feel intentional, premium, modern and production-ready.
+
+This website belongs to Amit Tamboli.
+
+==================================================
+EXACT DESIGN SYSTEM AND COLOUR PALETTE
+==================================================
+
+Replace the existing yellow/gold accent colour system completely with the following colour system.
+
+Use these exact colours as the foundation of the website:
+
+Background: #050505
+Surface: #0D0F10
+Primary Text: #F2F0EB
+Secondary Text: #858585
+
+Primary Accent: #7A2633
+Burgundy Light: #A94454
+
+Secondary Accent: #2E6F6B
+Teal Light: #4B9892
+
+IMPORTANT:
+
+Do not continue using the existing yellow, mustard, gold or golden accent colours anywhere unless they are part of an image that cannot be edited.
+
+Replace all existing UI uses of yellow/gold, including:
+- Accent lines
+- Section labels
+- Small indicators
+- Active states
+- Buttons
+- Borders where applicable
+- Hover states
+- Timeline highlights
+- Selected cards
+- Small decorative elements
+- Progress indicators
+- Highlighted text
+- Promotion labels
+- Interactive elements
+
+with the Burgundy and Teal system defined above.
+
+Do not use Burgundy and Teal equally or randomly.
+
+Use them strategically.
+
+COLOUR HIERARCHY:
+
+Background: #050505
+Use as the dominant page background.
+
+Surface: #0D0F10
+Use for subtle cards, elevated sections, overlays and interactive surfaces.
+
+Primary Text: #F2F0EB
+Use for major headings and important readable content.
+
+Secondary Text: #858585
+Use for supporting copy, metadata and less prominent information.
+
+PRIMARY ACCENT:
+#7A2633
+
+Burgundy is the main signature colour of the website.
+
+Use Burgundy for:
+- Important section labels
+- Primary CTA
+- Major emphasis
+- Important milestones
+- Selected Impact highlights
+- Promotion labels such as PROMOTED
+- Key achievement details
+- Strong editorial emphasis
+- Primary interactive states where appropriate
+
+Use Burgundy Light #A94454 for:
+- Hover states related to Burgundy
+- Subtle secondary Burgundy emphasis
+- Slightly brighter interactive feedback
+- Fine details where the primary Burgundy needs more visibility
+
+SECONDARY ACCENT:
+#2E6F6B
+
+Teal should act as the supporting colour.
+
+Use Teal for:
+- Interactive progression
+- Navigation active states
+- Secondary buttons
+- Hover states where appropriate
+- Timeline progression
+- Active process steps
+- Relationship and growth-related visual moments
+- Secondary interactive highlights
+
+Use Teal Light #4B9892 for:
+- Teal hover states
+- Active interactions requiring more visibility
+- Subtle highlight details
+- Fine animated accents
+
+Use the accents approximately in this relationship:
+
+Burgundy: 70%
+Teal: 30%
+
+This ratio applies only to accent usage. The dominant visual palette must still remain dark.
+
+The website should NOT become colourful.
+
+Burgundy and Teal must appear sparingly against the predominantly black, charcoal and off-white interface.
+
+Avoid:
+- Large solid Burgundy backgrounds
+- Large solid Teal backgrounds
+- Random alternating Burgundy and Teal sections
+- Rainbow-like colour usage
+- Gradients between Burgundy and Teal
+- Using both accent colours on the same element without a clear purpose
+- Brightening either colour excessively
+
+The intended feeling is:
+
+Black + Off-white = foundation
+Burgundy = ambition, emphasis, conversion and results
+Teal = connection, progression, growth and interaction
+
+Use this strategically throughout the website.
+
+The current website already has a strong visual direction:
+- Dark luxury aesthetic
+- Black and near-black backgrounds
+- Off-white typography
+- Burgundy as the primary signature accent
+- Deep Teal as the secondary supporting accent
+- Minimalist editorial layout
+- Strong typography
+- Large background text
+- Grid lines and geometric structure
+- Smooth premium animations
+- Modern luxury portfolio aesthetic
+
+Preserve this identity.
+
+The goal is NOT to make the website more colourful, more corporate, more generic, or more like a standard resume website.
+
+The goal is to make it more memorable, more personal, more impactful, more visually refined and more strategically structured.
+
+==================================================
+PROFESSIONAL POSITIONING
+==================================================
+
+Current professional positioning:
+
+Assistant Store Manager
+Retail Sales
+Business Development
+Customer Experience
+Store Operations
+
+The website should communicate that Amit is more than just a job title.
+
+His professional identity is built around understanding people, building relationships, executing effectively and turning conversations into business results.
+
+The central personal brand narrative across the website should be:
+
+CONVERSATIONS
+↓
+RELATIONSHIPS
+↓
+CONVERSIONS
+↓
+RESULTS
+
+This narrative should subtly connect different sections of the website.
+
+DO NOT literally force this exact phrase everywhere. Use it as the underlying strategic story of the website.
+
+Use the colour system subtly to reinforce this journey where appropriate:
+
+CONVERSATIONS and RELATIONSHIPS can lean toward Teal accents.
+
+CONVERSIONS and RESULTS can lean toward Burgundy accents.
+
+Do this subtly. Do not colour every word or create an obvious colour-coded diagram.
+
+==================================================
+GLOBAL DESIGN RULES
+==================================================
+
+1. Preserve the existing dark luxury aesthetic.
+
+2. Replace the existing yellow/gold accent system completely with the Burgundy and Teal system specified above.
+
+3. Do not introduce any additional accent colours.
+
+4. Do not introduce gradients, excessive glassmorphism, neon colours or random visual effects.
+
+5. Do not make the website look like:
+- A generic corporate website
+- A startup landing page
+- A template-based portfolio
+- A basic resume website
+- A LinkedIn profile copied onto a webpage
+
+6. Maintain generous whitespace.
+
+7. Keep typography as one of the strongest visual elements.
+
+8. Use subtle grid lines, dividers and geometric alignment where appropriate.
+
+9. Maintain the existing premium animation quality. Animations should feel smooth, deliberate and cinematic, never distracting.
+
+10. Avoid excessive rounded cards. Cards should only be used where they genuinely improve hierarchy.
+
+11. Every section should have a clear visual purpose. Do not add elements just to fill space.
+
+12. Ensure excellent desktop and mobile responsiveness.
+
+13. Do not use emojis anywhere on the website.
+
+14. Do not use generic stock imagery.
+
+15. Do not add fake achievements, fake statistics, fake testimonials or invented information.
+
+16. Do not remove existing sections without replacing them with something strategically better.
+
+17. Maintain strong colour contrast and accessibility. Burgundy and Teal text must remain readable against #050505.
+
+==================================================
+NAVIGATION
+==================================================
+
+Keep the navigation clean and minimal.
+
+Current navigation style should remain similar.
+
+Suggested navigation:
+
+HOME
+EXPERIENCE
+CONTACT
+
+Do not overcrowd the navigation with every section of the website.
+
+Navigation should feel minimal, precise and premium.
+
+Use Teal #2E6F6B or Teal Light #4B9892 subtly for the active navigation state or interaction indicator.
+
+Do not use both Burgundy and Teal for the same navigation state.
+
+==================================================
+HERO SECTION
+==================================================
+
+The hero section should remain visually powerful and preserve the existing image, animation treatment and general composition.
+
+However, improve the content positioning.
+
+Do not make "Assistant Store Manager" the main identity of the website.
+
+Amit Tamboli should remain the strongest focal point.
+
+Use:
+
+AMIT TAMBOLI
+
+Then use this as the primary professional statement:
+
+TURNING CONVERSATIONS
+INTO CONVERSIONS.
+
+Below it, use a short supporting statement:
+
+Building relationships, understanding people and turning meaningful interactions into business results.
+
+Then include a subtle professional descriptor:
+
+Assistant Store Manager | Retail Sales | Business Development
+
+Do not make the hero text too long.
+
+The hero must communicate Amit's personal brand within seconds.
+
+The typography should remain bold, editorial and premium.
+
+Use accent colours sparingly.
+
+If a small label, indicator or line is highlighted, Burgundy should be preferred for the primary signature moment.
+
+==================================================
+LARGE BACKGROUND TYPOGRAPHY
+==================================================
+
+The current oversized background typography should be improved.
+
+Do not use decorative words that have no strategic meaning.
+
+Use the large typography to reinforce the personal brand.
+
+Preferred direction:
+
+CONVERSATIONS
+RELATIONSHIPS
+CONVERSIONS
+RESULTS
+
+These words can appear as massive typography across scroll sections rather than all appearing together.
+
+For example:
+
+A massive word "CONVERSATIONS" can transition or evolve into "RELATIONSHIPS".
+
+Later:
+
+"RELATIONSHIPS" can transition into "RESULTS".
+
+Use the existing animation language to make these moments feel cinematic and intentional.
+
+The words should not reduce readability of the main content.
+
+Keep the oversized typography predominantly subtle and dark.
+
+Do not use large blocks of Burgundy or Teal text.
+
+Small accent details can use:
+Teal for Conversations and Relationships.
+Burgundy for Conversions and Results.
+
+==================================================
+PERSONAL STATEMENT SECTION
+==================================================
+
+Add a new high-impact editorial statement section after the hero or before the "My Approach" section.
+
+Keep this section extremely minimal.
+
+Use large typography.
+
+The statement should be:
+
+I DON'T BELIEVE EVERY
+CONVERSATION SHOULD END
+IN A SALE.
+
+Then, after a pause, scroll interaction or subtle animation:
+
+BUT EVERY GOOD SALE
+BEGINS WITH ONE.
+
+This section should feel like a strong personal philosophy.
+
+Do not add paragraphs below it.
+
+Let typography, whitespace and animation do the work.
+
+This should be one of the most memorable sections on the website.
+
+A subtle Teal accent may be used for the conversation-related moment.
+
+A subtle Burgundy accent may be used for the sale-related emphasis.
+
+Do not over-colour the typography.
+
+==================================================
+MY APPROACH SECTION
+==================================================
+
+The existing concept around:
+
+Building Relationships,
+Delivering Results.
+
+is strong and should remain part of the website.
+
+However, develop it into a clearer process.
+
+Use the heading:
+
+HOW I WORK
+
+Then create a refined five-step progression:
+
+01
+UNDERSTAND
+Listen before selling.
+
+02
+CONNECT
+Build trust before pushing.
+
+03
+SOLVE
+Identify the right solution for the actual need.
+
+04
+CONVERT
+Turn confidence into action.
+
+05
+DELIVER
+Create an experience worth returning to.
+
+Design requirements:
+
+- Do not create five generic colourful cards.
+- Keep the existing premium dark visual language.
+- Use typography, numbers, subtle lines and spacing.
+- Each step should animate elegantly on scroll.
+- Teal should be preferred for active progression through UNDERSTAND, CONNECT and SOLVE.
+- Burgundy should be introduced subtly around CONVERT and DELIVER to represent action and results.
+- Do not make every step a different colour.
+- Make the process feel like an actual professional philosophy, not generic marketing jargon.
+
+==================================================
+CORE VALUES SECTION
+==================================================
+
+Keep the existing animated core values/card concept if possible because it adds visual depth.
+
+However, improve the content.
+
+Use values that genuinely fit Amit's professional identity.
+
+Suggested values:
+
+LEADERSHIP
+Taking ownership before waiting for instructions.
+
+CUSTOMER UNDERSTANDING
+Understanding the person, not just the purchase.
+
+EXECUTION
+Ideas matter only when they are implemented well.
+
+ADAPTABILITY
+Learning quickly across industries, products and environments.
+
+GROWTH MINDSET
+Continuously improving how I sell, operate and lead.
+
+The central active card should remain the strongest.
+
+However, surrounding cards should not be so blurred or dark that users cannot understand what they represent.
+
+Keep visual depth but improve usability.
+
+Use Teal for active interactive states by default.
+
+Use Burgundy only for a selected key value or stronger emphasis where strategically appropriate.
+
+Do not alternate Burgundy and Teal randomly between cards.
+
+==================================================
+ADD A NEW SELECTED IMPACT SECTION
+==================================================
+
+This is an important new section.
+
+Place it after My Approach or Core Values and before Career Journey.
+
+Section label:
+
+SELECTED IMPACT
+
+Do not make this section look like a generic dashboard.
+
+Use large editorial numbers with generous whitespace.
+
+Only include verified achievements and real numbers. Do not invent anything.
+
+Use the following achievements:
+
+19L+
+Highest Monthly Personal Sales
+
+30L+
+Gold Sales Generated in Less Than 12 Months
+
+1CR+
+Demi-fine Jewellery Sales / Revenue Contribution
+
+7.9L
+Highest Single Bill at Urban Ladder
+
+25L
+Highest Monthly Sales at Pepperfry
+
+IMPORTANT:
+
+If any wording needs to be softened because the exact metric context is unclear, preserve the number but use accurate wording such as:
+
+Personal sales achieved
+Highest monthly sales achieved
+Sales contribution
+
+Do not fabricate percentages or additional statistics.
+
+Design this section as a major credibility moment.
+
+Suggested visual behaviour:
+
+- Numbers appear large.
+- Supporting descriptions remain small and precise.
+- Numbers animate subtly as they enter the viewport.
+- Do not use spinning counters unless the animation feels premium and controlled.
+- Burgundy #7A2633 should be the primary accent colour in this section.
+- Burgundy Light #A94454 can be used for hover or subtle emphasis.
+- Teal should only appear for minor interactive details if required.
+
+This section should immediately answer:
+
+What results has he actually delivered?
+
+==================================================
+CAREER JOURNEY
+==================================================
+
+The Career Journey section needs to communicate progression, not just employment history.
+
+Add a short introduction before the career timeline:
+
+FROM CUSTOMER CONVERSATIONS
+TO STORE LEADERSHIP.
+
+Supporting text:
+
+A career shaped across customer relationships, marketing, business development, premium retail and store operations.
+
+Keep the existing chronological design language but improve the hierarchy.
+
+Career progression:
+
+Retailio
+Client Relationship Executive
+September 2021 – August 2022
+
+Riyyog
+Social Media Marketing Intern
+August 2022 – November 2023
+
+Crafted Marbles
+Business Development Executive
+November 2022 – April 2023
+
+Studio Pepperfry
+Home Consultant
+April 2023 – February 2024
+
+Urban Ladder – Reliance Retail
+Senior Design Consultant
+April 2024 – April 2025
+
+Demifine Fashion Pvt. Ltd.
+Senior Sales Executive
+May 2025 – March 2026
+
+Demifine Fashion Pvt. Ltd.
+Assistant Store Manager
+April 2026 – Present
+
+The promotion must be visually noticeable.
+
+For the transition within Demifine Fashion Pvt. Ltd., add a small refined accent label:
+
+PROMOTED
+
+Do not make it oversized or flashy.
+
+Use Burgundy #7A2633 for the PROMOTED label or indicator.
+
+The promotion should communicate growth naturally.
+
+Teal can be used subtly for timeline progression and movement through the career journey.
+
+Each company entry should focus on:
+
+- Role
+- Dates
+- Short one-line context
+- Selected responsibilities or impact
+
+Avoid turning this into a full resume pasted onto the website.
+
+Keep descriptions concise.
+
+==================================================
+EDUCATION SECTION
+==================================================
+
+Reduce the visual importance of school-level education.
+
+This website is a professional portfolio, not a biodata document.
+
+Prioritize:
+
+PG Diploma in Management, Marketing
+Welingkar
+2023 – Ongoing
+
+Bachelor of Management Studies, Marketing
+R.A.D.A.V. College Mumbai
+Completed 2023
+
+Keep H.S.C. and S.S.C. available only if required, but do not give them the same visual weight as higher education and professional experience.
+
+The Education section should be more compact.
+
+==================================================
+CERTIFICATIONS AND SKILLS
+==================================================
+
+The certifications section can remain, but improve information hierarchy.
+
+Do not make every certification equally visually dominant.
+
+Group them elegantly.
+
+Possible groups:
+
+MARKETING
+Google Fundamentals of Digital Marketing
+IIDE Digital Marketing Fundamentals
+Udemy Instagram Marketing
+
+TECHNOLOGY
+CompTIA Certified Network Administrator
+CompTIA IT Fundamentals
+Certified Secure Computer User
+
+PROBLEM SOLVING
+Udemy Design Thinking
+
+For skills, avoid generic progress bars or percentage ratings.
+
+Use a clean typographic layout.
+
+Skills can include:
+
+Retail Operations
+Store Management
+Sales
+Business Development
+Customer Relationship Management
+Customer Experience
+Consultative Selling
+Upselling and Cross-selling
+Visual Merchandising
+Inventory Support
+Team Coordination
+Digital Marketing
+
+Use Teal subtly for interactive skill highlights or selected states.
+
+==================================================
+ADD A SMALL "BEYOND THE RESUME" SECTION
+==================================================
+
+Add a subtle personal section before the final CTA.
+
+Section label:
+
+BEYOND THE RESUME
+
+This should not be a generic hobbies section.
+
+Do not use:
+
+"I love travelling, food and music."
+
+Instead, position Amit as someone interested in understanding people, sales, marketing and continuous improvement.
+
+Suggested copy direction:
+
+Curious about how people think.
+Interested in why they choose.
+Always looking for a better way to sell, communicate and execute.
+
+Keep this section short and visually understated.
+
+It should add personality without weakening the professional positioning.
+
+Teal may be used as a subtle accent because this section relates to curiosity, learning and growth.
+
+==================================================
+FINAL CTA
+==================================================
+
+Replace "Ready to scale?" because it sounds more like a startup agency than a personal portfolio.
+
+Use:
+
+LET'S TURN A
+CONVERSATION INTO
+AN OPPORTUNITY.
+
+Keep the typography large and powerful.
+
+Use two primary actions:
+
+START A CONVERSATION
+VIEW LINKEDIN
+
+If email is available, "Start a Conversation" should lead to the appropriate contact method.
+
+Do not use generic CTA copy such as:
+
+Get in touch
+Contact me now
+Let's work together
+
+The CTA should connect back to the website's central narrative about conversations and opportunities.
+
+Use Burgundy #7A2633 for the primary CTA.
+
+Use Teal #2E6F6B as the secondary action accent, such as an outline, hover state or subtle indicator.
+
+Do not make both buttons equally visually dominant.
+
+==================================================
+FOOTER
+==================================================
+
+Keep the footer minimal.
+
+Include:
+
+Amit Tamboli
+
+Assistant Store Manager
+Retail Sales | Business Development | Customer Experience
+
+Then minimal links:
+
+EMAIL
+LINKEDIN
+CALL
+
+Do not overcrowd the footer.
+
+Use Teal subtly for hover states on footer links.
+
+==================================================
+ANIMATION DIRECTION
+==================================================
+
+Animations are already an important part of this website.
+
+Preserve the existing quality and improve only where necessary.
+
+Animation principles:
+
+- Smooth
+- Intentional
+- Premium
+- Slightly cinematic
+- Never excessive
+- Never gimmicky
+
+Use:
+
+- Fade and translate transitions
+- Typography reveal animations
+- Subtle masking
+- Scroll-triggered progression
+- Controlled card focus
+- Smooth section transitions
+
+Avoid:
+
+- Bouncing elements
+- Excessive parallax
+- Random spinning
+- Flashing effects
+- Fast or aggressive motion
+- Animation that delays reading content
+
+Respect prefers-reduced-motion settings.
+
+Ensure animations do not reduce website performance.
+
+When colour changes are animated:
+
+- Teal interactions should feel connected to progression, exploration and connection.
+- Burgundy interactions should feel connected to emphasis, conversion, milestones and results.
+- Do not create dramatic colour flashes.
+- Keep colour transitions subtle and smooth.
+
+==================================================
+MOBILE RESPONSIVENESS
+==================================================
+
+This is extremely important.
+
+The website must not simply shrink the desktop design.
+
+On mobile:
+
+- Preserve the editorial aesthetic.
+- Keep typography powerful but readable.
+- Reduce oversized text where necessary.
+- Prevent text clipping.
+- Ensure large background words do not overlap important content.
+- Ensure all buttons are easy to tap.
+- Maintain proper spacing.
+- Cards should remain readable.
+- Career Journey should be easy to scan.
+- Selected Impact numbers should stack elegantly.
+- Navigation should remain clean and intuitive.
+- No horizontal scrolling.
+
+Test the design mentally for:
+
+Desktop
+Laptop
+Tablet
+Mobile
+
+==================================================
+FINAL QUALITY CONTROL
+==================================================
+
+Before making any changes, first inspect the existing codebase and understand:
+
+- Current component structure
+- Existing design system
+- Current fonts
+- Existing colour variables and hard-coded colour values
+- Existing animation libraries
+- Existing responsive behaviour
+
+Do not unnecessarily replace working components.
+
+Refactor only where it improves the final result.
+
+IMPORTANT:
+
+Search the entire codebase for all existing yellow, gold and mustard colour values, including CSS variables, Tailwind classes, inline styles, SVG fills and strokes, animation values and component-specific styles.
+
+Replace them systematically with the new design system.
+
+Do not leave old yellow/gold accents behind accidentally.
+
+Create or update central colour tokens so the design system is consistent.
+
+Use semantic naming where possible, for example:
+
+--background: #050505
+--surface: #0D0F10
+--text-primary: #F2F0EB
+--text-secondary: #858585
+--accent-primary: #7A2633
+--accent-primary-light: #A94454
+--accent-secondary: #2E6F6B
+--accent-secondary-light: #4B9892
+
+Do not hard-code random new colour variations unless absolutely necessary.
+
+After implementing changes, check for:
+
+- Old yellow/gold accents still remaining
+- Text overlap
+- Broken alignment
+- Inconsistent spacing
+- Inconsistent typography
+- Inconsistent colour usage
+- Broken mobile layouts
+- Slow animations
+- Layout shifts
+- Unnecessary scrollbars
+- Accessibility issues
+- Broken links
+- Poor contrast
+- Visual clutter
+
+The final website must feel cohesive from the first section to the footer.
+
+The experience should tell one connected story:
+
+A conversation begins.
+Understanding creates trust.
+Trust builds relationships.
+Relationships create opportunities.
+Strong execution delivers results.
+
+Use Teal subtly to support connection, progression and growth.
+
+Use Burgundy strategically to support conversion, achievement, ambition and results.
+
+Do not make this website generic.
+
+Do not over-design it.
+
+Do not make it colourful.
+
+Do not remove its existing personality.
+
+Refine it into a premium, memorable and production-ready personal portfolio that feels like the work of an experienced creative director and frontend designer.

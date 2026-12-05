@@ -81,11 +81,12 @@ export const process: ProcessStep[] = [
 
 /** 03 / SELECTED IMPACT — the counters animate from zero to these values. */
 export const impact: ImpactStat[] = [
-  ["19L+", "Highest monthly personal sales"],
+  ["40L+", "Revenue generated from corporate orders"],
+  ["25L+", "Monthly sales achieved at Pepperfry and Urban Ladder"],
+  ["19L+", "Highest single sale at Palmonas"],
   ["30L+", "Gold sales generated in less than 12 months"],
   ["1CR+", "Demi-fine jewellery sales contribution"],
   ["7.9L", "Highest single bill at Urban Ladder"],
-  ["25L", "Highest monthly sales at Pepperfry"],
 ];
 
 /** 05 / EDUCATION — newest first. */

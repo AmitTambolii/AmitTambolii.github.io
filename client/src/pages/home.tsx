@@ -1,4 +1,4 @@
-import { animate, motion, AnimatePresence, useScroll, useTransform, useInView, useMotionValue } from "framer-motion";
+import { animate, motion, AnimatePresence, useScroll, useTransform, useInView, useMotionValue, useMotionValueEvent } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
@@ -81,6 +81,145 @@ function ImpactNumber({ value }: { value: string }) {
   return <motion.strong ref={numberRef} aria-label={value}>{match ? displayValue : value}</motion.strong>;
 }
 
+/* 03 / SELECTED IMPACT — scroll drives which achievement is active; the items are also
+   buttons so the same state can be reached directly by pointer, keyboard or screen reader. */
+function ImpactGrid() {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const { scrollYProgress } = useScroll({ target: gridRef, offset: ["start 0.75", "end 0.45"] });
+
+  useMotionValueEvent(scrollYProgress, "change", (progress) => {
+    const last = impact.length - 1;
+    const next = Math.min(last, Math.max(0, Math.round(progress * last)));
+    setActiveIndex((current) => (current === next ? current : next));
+  });
+
+  return <>
+    <div ref={gridRef} className="impact-grid" role="group" aria-label="Selected impact achievements">
+      {impact.map(([value, label], i) => <Reveal key={`${value}-${i}`} className="impact-item-cell">
+        <button
+          type="button"
+          className={`impact-item ${i === activeIndex ? "is-active" : ""}`}
+          aria-current={i === activeIndex ? "true" : undefined}
+          onClick={() => setActiveIndex(i)}
+          onFocus={() => setActiveIndex(i)}
+        >
+          <ImpactNumber value={value} />
+          <span>{label}</span>
+        </button>
+      </Reveal>)}
+    </div>
+    <div className="impact-progress" style={{ gridTemplateColumns: `repeat(${impact.length}, 1fr)` }} aria-hidden="true">
+      {impact.map(([value], i) => <i key={`${value}-cue-${i}`} className={`${i <= activeIndex ? "is-on" : ""}${i === activeIndex ? " is-current" : ""}`} />)}
+    </div>
+  </>;
+}
+
+/* 04 / CAREER JOURNEY — the heading, the entries and the closing copy are identical in both
+   presentations; only the way the entries are traversed changes. */
+function CareerHeading() {
+  return <div className="section-heading"><SectionLabel number="04" teal>CAREER JOURNEY</SectionLabel><h2>From customer conversations<br /><span>to store leadership.</span></h2><p>A career shaped across customer relationships, marketing, business development, premium retail and store operations.</p></div>;
+}
+
+function JourneyPanel({ exp, index, active }: { exp: Experience; index: number; active: boolean }) {
+  return <article className={`journey-panel ${active ? "is-active" : ""}`} aria-current={active ? "true" : undefined}>
+    <div className="experience-index">0{index + 1}</div>
+    <div className="journey-panel-body">
+      <div className="experience-meta"><span>{exp.period}</span></div>
+      <h3>{exp.company}</h3>
+      {exp.roles ? <div className="experience-role-history">
+        {exp.roles.map((role) => <div className="experience-role-entry" key={role.title}>
+          <span className="experience-role">{role.title}</span>
+          <span className="experience-role-period">{role.period}</span>
+          {role.promoted && <b>PROMOTED</b>}
+        </div>)}
+      </div> : <p className="experience-role">{exp.role}</p>}
+      <p className="experience-note">{exp.note}</p>
+    </div>
+  </article>;
+}
+
+/* Vertical timeline: the original reading order, used on small screens and for reduced motion. */
+function StackedJourney() {
+  return <>
+    <CareerHeading />
+    <div className="experience-list">{experiences.map((exp, i) => <ExperienceItem key={`${exp.company}-${i}`} exp={exp} index={i} />)}</div>
+  </>;
+}
+
+/* Pinned horizontal timeline: a tall wrapper holds a sticky viewport, so vertical scroll
+   progress moves the track sideways and the section releases once the last entry is reached. */
+function PinnedJourney() {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [distance, setDistance] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    const viewport = viewportRef.current;
+    if (!track || !viewport) return;
+
+    const measure = () => {
+      const overflow = track.scrollWidth - viewport.clientWidth;
+      setDistance(overflow > 8 ? Math.round(overflow) : 0);
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+    observer.observe(viewport);
+    window.addEventListener("resize", measure);
+    return () => { observer.disconnect(); window.removeEventListener("resize", measure); };
+  }, []);
+
+  const { scrollYProgress } = useScroll({ target: wrapRef, offset: ["start start", "end end"] });
+  const trackX = useTransform(scrollYProgress, [0, 1], [0, -distance]);
+
+  useMotionValueEvent(scrollYProgress, "change", (progress) => {
+    const last = experiences.length - 1;
+    const next = Math.min(last, Math.max(0, Math.round(progress * last)));
+    setActiveIndex((current) => (current === next ? current : next));
+  });
+
+  return <div ref={wrapRef} className="journey-wrap" style={{ height: `calc(100svh + ${distance}px)` }}>
+    <div ref={viewportRef} className="journey-viewport">
+      <div className="journey-head"><CareerHeading /></div>
+      <div className="journey-track-shell">
+        <motion.div ref={trackRef} className="journey-track" style={{ x: trackX }}>
+          {experiences.map((exp, i) => <JourneyPanel key={`${exp.company}-${i}`} exp={exp} index={i} active={i === activeIndex} />)}
+        </motion.div>
+      </div>
+      <div className="journey-footer">
+        <div className="journey-progress" aria-hidden="true"><motion.span className="journey-progress-fill" style={{ scaleX: scrollYProgress }} /></div>
+        <div className="journey-status" aria-hidden="true">
+          <span>{String(activeIndex + 1).padStart(2, "0")} / {String(experiences.length).padStart(2, "0")}</span>
+          <strong>{experiences[activeIndex]?.company}</strong>
+        </div>
+      </div>
+    </div>
+  </div>;
+}
+
+function CareerJourney() {
+  const [pinned, setPinned] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setPinned(wide.matches && !calm.matches);
+    sync();
+    wide.addEventListener("change", sync);
+    calm.addEventListener("change", sync);
+    return () => { wide.removeEventListener("change", sync); calm.removeEventListener("change", sync); };
+  }, []);
+
+  return <section id="experience" className={`experience section-shell ${pinned ? "journey-pinned" : ""}`}>
+    {pinned ? <PinnedJourney /> : <StackedJourney />}
+  </section>;
+}
+
 export default function Home() {
   const [loading, setLoading] = useState(true);
   const [processIndex, setProcessIndex] = useState(0);
@@ -130,13 +269,10 @@ export default function Home() {
         <section className="impact section-shell">
           <SectionLabel number="03">SELECTED IMPACT</SectionLabel>
           <div className="impact-intro"><h2>Results that<br /><span>stay with you.</span></h2><p>Selected milestones from a career built around understanding the customer, taking ownership and executing with intent.</p></div>
-          <div className="impact-grid">{impact.map(([num, label]) => <Reveal key={num} className="impact-item"><ImpactNumber value={num} /><span>{label}</span></Reveal>)}</div>
+          <ImpactGrid />
         </section>
 
-        <section id="experience" className="experience section-shell">
-          <div className="section-heading"><SectionLabel number="04" teal>CAREER JOURNEY</SectionLabel><h2>From customer conversations<br /><span>to store leadership.</span></h2><p>A career shaped across customer relationships, marketing, business development, premium retail and store operations.</p></div>
-          <div className="experience-list">{experiences.map((exp, i) => <ExperienceItem key={`${exp.company}-${exp.role}`} exp={exp} index={i} />)}</div>
-        </section>
+        <CareerJourney />
 
         <section className="education section-shell">
           <div><SectionLabel number="05">EDUCATION</SectionLabel><div className="education-list">{education.map((entry) => <Reveal key={entry.qualification}><span>{entry.qualification}</span><h3>{entry.institution}</h3><small>{entry.detail}</small></Reveal>)}</div></div>

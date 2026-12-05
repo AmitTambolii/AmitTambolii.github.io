@@ -1,3 +1,15 @@
+# PRODUCTION DEPLOYMENT — GitHub Pages, built from repository source.
+#
+# Phase 3A: the site is now built from the React + Vite source in this repository
+# instead of extracting the pre-built ZIP archive.
+#
+# Rollback assets kept untouched on purpose:
+#   * Mr-Amit-Tamboli-Snellenberg.zip and portfolio-site.zip
+#   * root sitemap.xml, sitemap.txt and google91a91b9c28b72bf2.html
+# Reverting to the old behaviour means restoring the previous version of this file;
+# nothing else has to change.
+#
+# This workflow stays DISABLED in GitHub Actions until the owner approves Phase 3B.
 
 name: Deploy Resume Website
 
@@ -26,14 +38,34 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract website
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies (npm ci)
+        run: npm ci
+
+      - name: Build site from source (Vite -> dist/public)
+        run: npm run build
+
+      - name: Stage search-engine and verification files
         run: |
-          mkdir -p dist/public
-          unzip -o Mr-Amit-Tamboli-Snellenberg.zip "*/dist/public/*" -d extracted
-          cp -r extracted/Mr-Amit-Tamboli-Snellenberg/dist/public/. dist/public/
           cp google91a91b9c28b72bf2.html dist/public/
           cp sitemap.xml dist/public/
           cp sitemap.txt dist/public/
+
+      - name: Verify build output
+        run: |
+          set -euo pipefail
+          test -d dist/public/assets || { echo "::error::dist/public/assets is missing"; exit 1; }
+          for f in index.html favicon.png opengraph.jpg sitemap.xml sitemap.txt google91a91b9c28b72bf2.html; do
+            test -f "dist/public/$f" || { echo "::error::dist/public/$f is missing"; exit 1; }
+          done
+          echo "--- dist/public ---"
+          find dist/public -maxdepth 2 -type f | sort
+          du -sh dist/public
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

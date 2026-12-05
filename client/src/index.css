@@ -234,3 +234,85 @@ html {
 .process-row-shell > div { width:100%; }
 .process-row { border:0; }
 .process-row.active { padding-left:0; border-left:0; }
+
+/* ============================================================================
+   03 / SELECTED IMPACT — scroll-driven active achievement
+   The active figure is fully present, the others stay readable but recede.
+   The six-segment rule underneath is the restrained red progress cue.
+   ============================================================================ */
+.impact-grid { grid-template-columns:repeat(6,1fr); align-items:start; }
+.impact-item-cell { min-width:0; }
+.impact-item {
+  display:block; width:100%; text-align:left; background:none; border:0; color:inherit;
+  border-top:1px solid var(--burgundy); padding:20px 0 0; cursor:pointer;
+  opacity:.5; transform:translateY(3px);
+  transition:opacity .55s cubic-bezier(.33,1,.68,1), transform .55s cubic-bezier(.33,1,.68,1);
+}
+.impact-item strong { font-size:clamp(30px,3.4vw,54px); transform-origin:left center; transition:transform .55s cubic-bezier(.33,1,.68,1); }
+.impact-item span { transition:color .55s cubic-bezier(.33,1,.68,1); }
+.impact-item.is-active { opacity:1; transform:translateY(0); }
+.impact-item.is-active strong { transform:scale(1.045); }
+.impact-item:hover { opacity:.8; }
+.impact-item:focus-visible { opacity:1; outline:1px solid var(--burgundy-light); outline-offset:8px; }
+.impact-progress { display:grid; gap:6px; margin-top:40px; }
+.impact-progress i { height:1px; background:rgba(255,255,255,.14); transition:background-color .55s cubic-bezier(.33,1,.68,1); }
+.impact-progress i.is-on { background:var(--burgundy); }
+.impact-progress i.is-current { background:var(--burgundy-light); }
+
+@media (min-width:769px) and (max-width:1024px) {
+  .impact-grid { grid-template-columns:repeat(3,1fr); gap:34px 20px; }
+}
+@media (max-width:768px) {
+  .impact-grid { grid-template-columns:repeat(2,1fr); gap:34px 18px; }
+  .impact-item-cell:last-child { grid-column:auto; }
+  .impact-item { padding-top:16px; }
+  .impact-item strong { font-size:34px; }
+  .impact-progress { margin-top:30px; }
+}
+
+/* ============================================================================
+   04 / CAREER JOURNEY — pinned horizontal timeline (desktop only)
+   A tall wrapper holds a sticky viewport; vertical scroll progress moves the
+   track sideways and the section releases naturally after the last entry.
+   Small screens and reduced motion keep the stacked vertical timeline.
+   ============================================================================ */
+.experience.journey-pinned { max-width:none; padding:0; }
+.journey-wrap { position:relative; }
+.journey-viewport {
+  position:sticky; top:0; height:100svh; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:104px 0 30px;
+}
+.journey-head { width:100%; max-width:1200px; margin:0 auto; padding:0 max(48px,calc((100vw - 1200px)/2)); }
+.journey-pinned .section-heading h2 { font-size:clamp(32px,3.6vw,54px); margin:16px 0 12px; }
+.journey-pinned .section-heading > p { max-width:430px; font-size:13px; }
+.journey-track-shell { min-width:0; }
+.journey-track {
+  display:flex; align-items:stretch; gap:clamp(24px,2.6vw,48px);
+  width:max-content; will-change:transform;
+  padding:0 max(48px,calc((100vw - 1200px)/2));
+}
+.journey-panel {
+  flex:0 0 clamp(320px,34vw,440px);
+  border-top:1px solid rgba(255,255,255,.14); padding-top:24px;
+  opacity:.3; transform:translateY(6px);
+  transition:opacity .6s cubic-bezier(.33,1,.68,1), transform .6s cubic-bezier(.33,1,.68,1), border-color .6s cubic-bezier(.33,1,.68,1);
+}
+.journey-panel.is-active { opacity:1; transform:translateY(0); border-color:var(--burgundy); }
+.journey-panel .experience-index { color:var(--muted); letter-spacing:.08em; transition:color .6s; }
+.journey-panel.is-active .experience-index { color:var(--burgundy-light); }
+.journey-panel h3 { margin:16px 0 6px; font:600 clamp(24px,2.2vw,32px)/1.04 "Space Grotesk",sans-serif; letter-spacing:-.04em; }
+.journey-panel .experience-role { color:var(--burgundy-light); }
+.journey-panel .experience-note { max-width:100%; margin:22px 0 0; font-size:13px; }
+.journey-footer { width:100%; max-width:1200px; margin:0 auto; padding:0 max(48px,calc((100vw - 1200px)/2)); }
+.journey-progress { position:relative; height:1px; background:rgba(255,255,255,.12); }
+.journey-progress-fill { position:absolute; inset:0; background:var(--burgundy); transform-origin:0 50%; }
+.journey-status { display:flex; align-items:baseline; justify-content:space-between; gap:18px; margin-top:14px; color:var(--muted); font:700 10px/1 Manrope,sans-serif; letter-spacing:.22em; text-transform:uppercase; }
+.journey-status strong { color:var(--ink); font-weight:700; letter-spacing:.16em; text-align:right; }
+
+@media (min-width:1024px) and (max-height:760px) {
+  .journey-viewport { padding:84px 0 20px; }
+  .journey-pinned .section-heading h2 { font-size:clamp(26px,2.8vw,40px); margin:12px 0 10px; }
+  .journey-pinned .section-heading > p { font-size:12px; }
+  .journey-panel .experience-note { margin-top:16px; font-size:12px; }
+}

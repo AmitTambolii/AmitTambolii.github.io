@@ -17,6 +17,7 @@ import {
   profile,
   type ContactLink,
   type Experience,
+  type ExperienceRole,
 } from "@/content/site";
 
 const contactIcons: Record<ContactLink["icon"], LucideIcon> = { mail: Mail, phone: Phone, linkedin: Linkedin };
@@ -33,21 +34,36 @@ function Marquee() {
   return <div className="marquee" aria-hidden="true"><div className="marquee-track">{[...Array(3)].map((_, i) => <span key={i}>{marqueeLine}</span>)}</div></div>;
 }
 
+/* Responsibility points for one title — shared by the stacked and pinned presentations. */
+function Highlights({ points }: { points: string[] }) {
+  return <ul className="experience-highlights">{points.map((point) => <li key={point}>{point}</li>)}</ul>;
+}
+
+/* Several titles under one company, oldest first, each keeping its own points so a
+   promotion is never flattened into a single role. */
+function RoleBlocks({ roles, layout }: { roles: ExperienceRole[]; layout: "stack" | "grid" }) {
+  return <div className={layout === "grid" ? "journey-role-grid" : "experience-role-stack"}>
+    {roles.map((role) => <div className="experience-role-block" key={role.title}>
+      <div className="experience-role-head">
+        <span className="experience-role">{role.title}</span>
+        <span className="experience-role-period">{role.period}</span>
+        {role.promoted && <b>PROMOTED</b>}
+      </div>
+      <Highlights points={role.responsibilities} />
+    </div>)}
+  </div>;
+}
+
 function ExperienceItem({ exp, index }: { exp: Experience; index: number }) {
   return <Reveal className="experience-item">
     <div className="experience-index">0{index + 1}</div>
     <div className="experience-main">
       <div className="experience-meta"><span>{exp.period}</span></div>
       <h3>{exp.company}</h3>
-      {exp.roles ? <div className="experience-role-history">
-        {exp.roles.map((role) => <div className="experience-role-entry" key={role.title}>
-          <span className="experience-role">{role.title}</span>
-          <span className="experience-role-period">{role.period}</span>
-          {role.promoted && <b>PROMOTED</b>}
-        </div>)}
-      </div> : <p className="experience-role">{exp.role}</p>}
+      {exp.roles
+        ? <><p className="experience-summary">{exp.summary}</p><RoleBlocks roles={exp.roles} layout="stack" /></>
+        : <><p className="experience-role">{exp.role}</p><p className="experience-summary">{exp.summary}</p><Highlights points={exp.highlights} /></>}
     </div>
-    <p className="experience-note">{exp.note}</p>
   </Reveal>;
 }
 
@@ -122,19 +138,14 @@ function CareerHeading() {
 }
 
 function JourneyPanel({ exp, index, active }: { exp: Experience; index: number; active: boolean }) {
-  return <article className={`journey-panel ${active ? "is-active" : ""}`} aria-current={active ? "true" : undefined}>
+  return <article className={`journey-panel ${exp.roles ? "has-roles" : ""} ${active ? "is-active" : ""}`} aria-current={active ? "true" : undefined}>
     <div className="experience-index">0{index + 1}</div>
     <div className="journey-panel-body">
       <div className="experience-meta"><span>{exp.period}</span></div>
       <h3>{exp.company}</h3>
-      {exp.roles ? <div className="experience-role-history">
-        {exp.roles.map((role) => <div className="experience-role-entry" key={role.title}>
-          <span className="experience-role">{role.title}</span>
-          <span className="experience-role-period">{role.period}</span>
-          {role.promoted && <b>PROMOTED</b>}
-        </div>)}
-      </div> : <p className="experience-role">{exp.role}</p>}
-      <p className="experience-note">{exp.note}</p>
+      {exp.roles
+        ? <><p className="experience-summary">{exp.summary}</p><RoleBlocks roles={exp.roles} layout="grid" /></>
+        : <><p className="experience-role">{exp.role}</p><p className="experience-summary">{exp.summary}</p><Highlights points={exp.highlights} /></>}
     </div>
   </article>;
 }

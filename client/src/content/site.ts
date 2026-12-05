@@ -11,15 +11,25 @@
  */
 
 /** One job title held inside a single company (used for promotions). */
-export type ExperienceRole = { title: string; period: string; promoted?: boolean };
+/** One job title held inside a company — used when a career includes a promotion. */
+export type ExperienceRole = {
+  title: string;
+  period: string;
+  /** Marks the title the person was promoted into. */
+  promoted?: boolean;
+  /** Responsibility points belonging to this title only. */
+  responsibilities: string[];
+};
 
-/** One career entry. Use `role` for a single title, or `roles` for a promotion history. */
+/** One career milestone. Use `role` + `highlights` for a single title, or `roles`
+ *  for a promotion history where every title keeps its own responsibility points. */
 export type Experience = {
   company: string;
   period: string;
-  note: string;
+  /** One-line description of this period. */
+  summary: string;
 } & (
-  | { role: string; roles?: never }
+  | { role: string; highlights: string[]; roles?: never }
   | { role?: never; roles: ExperienceRole[] }
 );
 
@@ -52,22 +62,102 @@ export const profile = {
 /** The scrolling strip under the hero. */
 export const marqueeLine = "CONVERSATIONS — RELATIONSHIPS — CONVERSIONS — RESULTS —";
 
-/** 04 / CAREER JOURNEY — newest first. */
+/** 04 / CAREER JOURNEY — oldest first, so the journey reads forward in time and
+ *  Palmonas, the current chapter, closes the sequence. */
 export const experiences: Experience[] = [
+  {
+    company: "Retailio",
+    period: "September 2021 – August 2022",
+    role: "Client Relationship Executive",
+    summary: "Built the foundations of customer relationship management, revenue support and customer service operations.",
+    highlights: [
+      "Managed incoming calls, emails and messages, resolving customer concerns through active listening, empathy and problem-solving.",
+      "Generated leads for revenue campaigns by identifying, qualifying and converting potential clients.",
+      "Managed customer chat interactions to ensure prompt and accurate query resolution.",
+      "Analysed customer feedback and recurring issues, researched root causes and suggested improvements to customer service processes.",
+    ],
+  },
+  {
+    company: "Riyyog",
+    period: "August 2022 – November 2023",
+    role: "Social Media Marketing Intern",
+    summary: "Supported client relationships and customised furniture solutions through B2B communication and audience-facing coordination.",
+    highlights: [
+      "Built and nurtured B2B relationships with architects, interior designers and clients.",
+      "Understood client requirements and coordinated customised furniture solutions.",
+      "Used product knowledge and client feedback to provide tailored recommendations and improve the sales experience.",
+      "Maintained client records and strengthened long-term relationships through consistent service and follow-ups.",
+    ],
+  },
+  {
+    company: "Crafted Marbles",
+    period: "November 2022 – April 2023",
+    role: "Business Development Executive",
+    summary: "Worked across client relationships, product consultation and business development in a customer-focused showroom environment.",
+    highlights: [
+      "Developed relationships with customers, architects and interior designers.",
+      "Managed client conversations and supported showroom appeal and sales strategies.",
+      "Understood customer feedback and translated requirements into customised furniture solutions.",
+      "Used product knowledge to guide customers and colleagues, building confidence in product recommendations.",
+      "Focused on customer experience, lasting client relationships and team contribution.",
+    ],
+  },
+  {
+    company: "Studio Pepperfry",
+    period: "April 2023 – February 2024",
+    role: "Home Consultant",
+    summary: "Delivered consultative showroom experiences, helping customers make considered furniture and home-design decisions.",
+    highlights: [
+      "Guided customers through premium furniture selections and purchase decisions.",
+      "Collaborated with interior designers and architects to understand requirements and recommend tailored solutions.",
+      "Curated showroom displays and promotional experiences to improve customer engagement, footfall and sales.",
+      "Used market insights and product expertise to support informed customer decisions.",
+      "Coordinated with internal teams to create a seamless journey from consultation to delivery.",
+    ],
+  },
+  {
+    company: "Urban Ladder – Reliance Retail",
+    period: "April 2024 – April 2025",
+    role: "Senior Design Consultant",
+    summary: "Supported premium residential and office customer journeys through consultative selling, design solutions and showroom operations.",
+    highlights: [
+      "Consulted residential and office customers, understood their requirements and recommended suitable design solutions.",
+      "Collaborated with interior designers and architects to support sales and customer satisfaction.",
+      "Managed showroom displays, promotions and product presentation to improve customer engagement.",
+      "Coordinated with marketing and logistics teams for smooth operations and timely deliveries.",
+      "Used product expertise to recommend suitable solutions and premium services that could drive additional sales.",
+    ],
+  },
   {
     company: "Palmonas",
     period: "May 2025 – August 2026",
+    summary: "Promoted from Senior Sales Executive to Assistant Store Manager, moving from personalised jewellery consulting into store operations and team leadership.",
     roles: [
-      { title: "Assistant Store Manager", period: "April 2026 – August 2026", promoted: true },
-      { title: "Senior Sales Executive", period: "May 2025 – March 2026" },
+      {
+        title: "Senior Sales Executive",
+        period: "May 2025 – March 2026",
+        responsibilities: [
+          "Delivered personalised jewellery consultations based on customers' styles, needs and preferences.",
+          "Built strong customer relationships through consultative selling, product expertise and tailored recommendations.",
+          "Supported sales through upselling, cross-selling, visual merchandising and promotional activities.",
+          "Contributed to daily store operations, inventory coordination and customer experience.",
+        ],
+      },
+      {
+        title: "Assistant Store Manager",
+        period: "April 2026 – August 2026",
+        promoted: true,
+        responsibilities: [
+          "Oversaw daily store operations and ensured smooth sales execution.",
+          "Led, coached and supported the team in achieving sales targets.",
+          "Monitored sales KPIs, conversion and revenue to identify growth opportunities.",
+          "Maintained premium customer experience, visual merchandising, inventory coordination and operational accuracy.",
+          "Resolved customer concerns and drove effective service recovery.",
+          "Supported team productivity, operational excellence and adherence to company standards.",
+        ],
+      },
     ],
-    note: "Promoted from Senior Sales Executive to Assistant Store Manager, supporting customer experience and store operations.",
   },
-  { company: "Urban Ladder – Reliance Retail", role: "Senior Design Consultant", period: "April 2024 – April 2025", note: "Guided residential and office customers through complete design journeys." },
-  { company: "Studio Pepperfry", role: "Home Consultant", period: "April 2023 – February 2024", note: "Connected customers with considered home solutions through consultative selling." },
-  { company: "Crafted Marbles", role: "Business Development Executive", period: "November 2022 – April 2023", note: "Handled lead generation, client meetings and end-to-end product conversations." },
-  { company: "Riyyog", role: "Social Media Marketing Intern", period: "August 2022 – November 2023", note: "Supported social media marketing and audience-facing communication." },
-  { company: "Retailio", role: "Client Relationship Executive", period: "September 2021 – August 2022", note: "Built the foundations of customer relationship management and follow-up." },
 ];
 
 /** 02 / HOW I WORK — the five clickable steps. */
